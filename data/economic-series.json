@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "verifiedAt": "2026-12-03T13:20:36.418980Z",
+  "verifiedAt": "2026-12-04T08:34:50.701980Z",
   "series": {
     "CUB_GO": {
       "instrument": "CUB-GO-R1-N-CUB2006",
       "source": "Sinduscon-GO",
-      "sourceURL": "https://www.sinduscongoias.com.br/arquivos/download/cub/cub-outubro-2026.pdf",
+      "sourceURL": "https://www.sinduscongoias.com.br/arquivos/download/cub/cub-novembro-2026.pdf",
       "currency": "BRL",
       "unit": "BRL/m2",
       "frequency": "monthly",
@@ -13,12 +13,6 @@
       "typology": "R1-N",
       "regime": "not-disclosed-in-source",
       "observations": [
-        {
-          "period": "2025-10",
-          "value": 2633.49,
-          "typology": "R1-N",
-          "sourceURL": "https://www.sinduscongoias.com.br/arquivos/download/cub/cub-outubro-2025.pdf"
-        },
         {
           "period": "2025-11",
           "value": 2651.93,
@@ -90,9 +84,15 @@
           "value": 2806.07,
           "typology": "R1-N",
           "sourceURL": "https://www.sinduscongoias.com.br/arquivos/download/cub/cub-outubro-2026.pdf"
+        },
+        {
+          "period": "2026-11",
+          "value": 2807.15,
+          "typology": "R1-N",
+          "sourceURL": "https://www.sinduscongoias.com.br/arquivos/download/cub/cub-novembro-2026.pdf"
         }
       ],
-      "verifiedAt": "2026-11-04T18:38:29.741725Z"
+      "verifiedAt": "2026-12-04T08:34:50.701980Z"
     },
     "DIESEL_S10": {
       "instrument": "ANP-DIESEL-S10-REVENDA",
@@ -591,7 +591,7 @@
         },
         {
           "period": "2026-08-20",
-          "value": 94,
+          "value": 94.0,
           "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
@@ -756,7 +756,7 @@
         },
         {
           "period": "2026-10-07",
-          "value": 126,
+          "value": 126.0,
           "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
@@ -857,106 +857,105 @@
         {
           "period": "2026-11-04",
           "value": 91.84,
-          "sourceURL": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-05",
           "value": 97.96,
-          "sourceURL": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-06",
           "value": 97.83,
-          "sourceURL": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-09",
           "value": 91.03,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-10",
           "value": 90.16,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-11",
           "value": 92.14,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-12",
           "value": 95.42,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-13",
           "value": 95.17,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-16",
           "value": 92.9,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-17",
           "value": 92.94,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-18",
           "value": 92.88,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-19",
           "value": 95.17,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-20",
           "value": 92.76,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-23",
           "value": 91.2,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-24",
           "value": 91.8,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-25",
           "value": 96.11,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-26",
           "value": 98.14,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-27",
           "value": 99.91,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-11-30",
           "value": 99.13,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         },
         {
           "period": "2026-12-01",
           "value": 98.28,
-          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
         }
       ],
-      "verifiedAt": "2026-12-03T13:20:36.418980Z",
-      "publishedAt": "2026-12-02"
+      "verifiedAt": "2026-12-04T08:34:50.701980Z"
     }
   }
 }
