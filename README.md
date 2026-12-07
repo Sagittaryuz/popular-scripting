@@ -1,3 +1,7 @@
+## 0.2.69 — cores de variação
+
+O widget Ativos usa #F7114E para variação negativa e #A4FC00 para positiva. A cor acompanha o percentual, a curva e a cápsula do preço. Zero segue amarelo e indisponível, cinza. As cotações e a ordenação não mudaram.
+
 ## 0.2.68 — quatro ativos ordenados pela variação
 
 Ibovespa, Dow Jones, Dólar e Brent futuro continuam no widget. A ordem agora vai da maior para a menor variação percentual com sinal nas últimas 24 horas negociadas. Empates exatos mantêm a ordem original; sem variação válida, o ativo fica no fim e não vira zero. Cotações, janelas, cores, gráficos e recuperação permanecem inalterados.
@@ -473,7 +477,7 @@ Testes locais de fontes, observações antigas/futuras, alertas, cache, transpor
 
 # Popular Scripting
 
-**Atual: 0.2.68 - Scripting Pro.** Perfil publicado de quatro ativos
+**Atual: 0.2.69 - Scripting Pro.** Perfil publicado de quatro ativos
 (`IBOV`, `DOW_JONES`, `USD/BRL`, `BRENT`) em janela móvel de 24 horas, com detalhes,
 CSV, alertas, assistente, Central de Controle e painel Início. [Ativação,
 testes e limites](PRO.md).
@@ -488,7 +492,7 @@ Na tela **Importar Scripts Remotos** do Scripting, cole:
 https://github.com/Sagittaryuz/popular-scripting/tree/main/scripts/Popular%20Scripting
 ```
 
-Importe ou atualize **Popular Scripting** pelo vínculo remoto existente, confirme **0.2.68** e motor **2026.11.19.103**, abra o projeto e toque em **Atualizar** para consultar os indicadores. Não configure outro token: o perfil atual usa Yahoo público. O botão Atualizar dentro do Popular atualiza dados, não instala uma versão nova do código. Na Tela de Início, mantenha o widget Scripting com esse projeto.
+Importe ou atualize **Popular Scripting** pelo vínculo remoto existente, confirme **0.2.69** e motor **2026.11.19.103**, abra o projeto e toque em **Atualizar** para consultar os indicadores. Não configure outro token: o perfil atual usa Yahoo público. O botão Atualizar dentro do Popular atualiza dados, não instala uma versão nova do código. Na Tela de Início, mantenha o widget Scripting com esse projeto.
 
 Para receber melhorias de código, use a atualização do script remoto no Scripting. Essa importação vincula o projeto à pasta `main/scripts/Popular Scripting`; não use um endereço de commit ou tag para acompanhar as próximas versões. O botão **Atualizar** dentro da tela do Popular consulta somente os indicadores e solicita recarregar o widget.
 

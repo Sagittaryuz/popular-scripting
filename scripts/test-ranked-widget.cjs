@@ -58,7 +58,7 @@ async function render({family,rates,cache=new Map(),at=now}){
     for(const [i,r] of Array.from(rows.entries())){
       const percentNode=nodes(buttons[i]).find(n=>n.props?.key==='percent');
       const priceNode=nodes(buttons[i]).find(n=>n.props?.key==='price');
-      const color=r.movement>0?'#00E676':r.movement<0?'#FF1744':r.movement===0?'#FFD600':'#96969C';
+      const color=r.movement>0?'#A4FC00':r.movement<0?'#F7114E':r.movement===0?'#FFD600':'#96969C';
       assert.equal(percentNode.children[0],r.percent);
       assert.equal(priceNode.children[0],r.price);
       assert.equal(percentNode.props.foregroundStyle,color);

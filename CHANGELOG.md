@@ -1,3 +1,7 @@
+## 0.2.69 — cores de variação
+
+O widget Ativos usa #F7114E para variação negativa e #A4FC00 para positiva. A cor acompanha o percentual, a curva e a cápsula do preço. Zero segue amarelo e indisponível, cinza. As cotações e a ordenação não mudaram.
+
 ## 2026-11-26 — Recuperação do coletor econômico
 
 - Corrige o início do histórico de Diesel S10 com dados oficiais e preserva a rejeição de séries desatualizadas em falhas parciais.

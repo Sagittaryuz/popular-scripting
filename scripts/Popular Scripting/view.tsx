@@ -120,7 +120,7 @@ export function PopularView({model,width,height}:{model:any;width:number;height:
           </ZStack>
         </ZStack>:null}
         <Canvas key="price-capsule" opaque={false} {...placeInBlock(rowPlan,G.priceX,P.top,P.width,P.height)} draw={(ctx,size)=>drawPriceCapsule(ctx,size,color)}/>
-        {cellLabel('price',row.price,G.priceX+P.inset,P.top,P.width-2*P.inset,P.height,PRICE_FONT,PRICE_MIN,true,'#171719',false,'center')}
+        {cellLabel('price',row.price,G.priceX+P.inset,P.top,P.width-2*P.inset,P.height,PRICE_FONT,PRICE_MIN,true,'#000000',false,'center')}
         {cellLabel('percent',row.percent,G.percentX,G.line2Top,G.percent,G.middle,META_FONT,3.4,false,color,true,'bottomTrailing')}
         {rowIndex<3?<Rectangle key="divider" fill="rgba(255,255,255,0.13)" {...place({...plan,x:0,y:0},0,G.row,G.column,G.gap)}/>:null}
         </ZStack>
