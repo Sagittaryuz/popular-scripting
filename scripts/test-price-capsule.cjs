@@ -47,7 +47,7 @@ for(const [family,width,height] of [['small',158,158],['medium',338,170],['large
  }
  assert(widths.every(w=>w===widths[0]),'all assets use equal capsule widths');measurements.push({family,width,height,rows:buttons.length,capsuleWidth:widths[0]});
 }
-const {drawCompactName,COMPACT,COMPACT_NAME_SIZE}=load('draw.js'),{createCanvas:make}=require('@napi-rs/canvas');
+const {drawCompactName,drawCompactIdentity,COMPACT,COMPACT_NAME_SIZE}=load('draw.js'),{createCanvas:make}=require('@napi-rs/canvas');
 for(const scale of [.82,1,1.15]){
  const canvas=make(128,40),ctx=canvas.getContext('2d'),group=[];
  for(const name of ['IBOVESPA','DOW JONES','DÓLAR','BRENT','SOJA JATAÍ GO','Brent futuro Jan-2027'.toUpperCase()]){
@@ -61,6 +61,17 @@ for(const scale of [.82,1,1.15]){
    group.push(drawn[0][2]);
  }
  assert(group.every(b=>b===group[0]),'All names share the same baseline');
+}
+const idCanvas=make(180,100),idCtx=idCanvas.getContext('2d'),fills=[];
+const native=new Proxy(idCtx,{set(o,k,v){o[k]=k==='font'&&typeof v==='object'?v.size+'px Segoe UI':v;return true;},
+ get(o,k){const v=o[k];if(k==='fillText')return(s,x,y)=>fills.push([s,x,y]);return typeof v==='function'?v.bind(o):v;}});
+for(const height of [31,36,41]){
+ fills.length=0;const title='DOW JONES',meta='PTS · 07/12',p=drawCompactIdentity(native,{width:54,height},title,meta,1);
+ assert.equal(p.center,height/2);
+ near(p.center-(p.nameY+COMPACT_NAME_SIZE),p.metaY-p.center,'both line boxes straddle the same center');
+ assert.equal(fills.slice(0,title.length).map(x=>x[0]).join(''),title);
+ assert.equal(fills.slice(title.length).map(x=>x[0]).join(''),meta);
+ assert(p.name.width<=54&&p.meta.width<=54);
 }
 assert.equal(P.height,13);assert.equal(P.width,36);assert.equal(P.top,G.iconTop);
 console.log('PASS price capsules: half icon height, common top/width, chart colors, round ends, centered inset text, contrast, no chart/variation overlap, positive/negative/neutral/missing and 5 sizes.',measurements);

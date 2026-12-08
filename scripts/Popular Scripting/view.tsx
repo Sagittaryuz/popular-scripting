@@ -3,7 +3,7 @@ import { pageRows } from './pagination'
 import { assets } from './assets'
 import { approvedIcons } from './approved-icons'
 import { drawBadge } from './badges'
-import { GEOMETRY as G, PRICE_CAPSULE as P, layout, place, placeInBlock, movementColor, curvePlan, monthBand, drawCurve, drawPriceCapsule, COMPACT as C, drawCompactName } from './draw'
+import { GEOMETRY as G, PRICE_CAPSULE as P, layout, place, placeInBlock, movementColor, curvePlan, monthBand, drawCurve, drawPriceCapsule, COMPACT as C, drawCompactIdentity } from './draw'
 import { RefreshAssetsOnTap } from './app_intents'
 import { assetMarketStatus } from './market-status'
 const images:Record<string,UIImage|null|undefined>={}
@@ -107,9 +107,9 @@ export function PopularView({model,width,height}:{model:any;width:number;height:
         </ZStack> :remoteIcon?<ZStack key="asset-remote-mask" alignment="topLeading" {...place(rowPlan,cells.iconLeft,cells.iconTop,cells.icon,cells.icon)} mask={<Circle fill="white" frame={{width:cells.icon*plan.scale,height:cells.icon*plan.scale}}/>}>
           <Image key="asset-remote" image={remoteIcon} resizable aspectRatio={{value:1,contentMode:"fit"}} renderingMode="original" frame={{width:cells.icon*plan.scale,height:cells.icon*plan.scale}}/>
         </ZStack> :null}
-        {small?<Canvas key="name-text" opaque={false} accessibilityLabel={displayName(row)} {...placeInBlock(rowPlan,C.nameX,C.nameTop,C.name,C.nameHeight)} draw={(ctx,size)=>drawCompactName(ctx,size,displayName(row),plan.scale)}/>:<Text key="name-text" font={NAME_FONT*plan.scale} fontWeight="bold" foregroundStyle="white"
+        {small?<Canvas key="name-text" opaque={false} accessibilityLabel={displayName(row)} {...placeInBlock(rowPlan,C.nameX,0,C.name,G.row)} draw={(ctx,size)=>drawCompactIdentity(ctx,size,displayName(row),meta,plan.scale)}/>:<Text key="name-text" font={NAME_FONT*plan.scale} fontWeight="bold" foregroundStyle="white"
           lineLimit={1} minScaleFactor={NAME_MIN_SCALE} {...place(rowPlan,G.nameX,G.nameTop,G.name,G.nameHeight,'leading')}>{displayName(row)}</Text>}
-        {cellLabel('asset-meta',meta,cells.dateX,cells.dateTop,cells.date,cells.dateHeight,small?6.8:META_FONT,small?5:3.4,false,small?'#A7ABB1':'#96969C',false,'bottomLeading')}
+        {small?null:cellLabel('asset-meta',meta,G.dateX,G.dateTop,G.date,G.dateHeight,META_FONT,3.4,false,'#96969C',false,'bottomLeading')}
         <Canvas key="asset-chart" opaque={false} {...placeInBlock(rowPlan,cells.graphX,G.graphTop,cells.graph,G.graphHeight)} draw={(ctx,size)=>drawCurve(ctx,size,curve,color,small)}/>
         {!curve.points.length?cellLabel('missing',chartUnavailableLabel,cells.graphX,G.graphTop,cells.graph,G.graphHeight,4.2,3.2,false,'#96969C'):null}
         {band.width>0&&band.labels.length>0?<ZStack key="month-band" alignment="topLeading" {...placeInBlock(rowPlan,cells.graphX+band.left,G.monthTop,band.width,5)}>

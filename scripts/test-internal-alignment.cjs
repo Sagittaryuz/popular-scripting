@@ -33,7 +33,7 @@ for(const [family,width,height,expected] of [['small',158,170,4],['medium',338,1
   for(let i=0;i<expected;i++){
     const content=buttons[i].children.find(node=>node.type==='ZStack'),desc=walk(content)
     const nameText=desc.find(node=>(node.type==='Text'||node.type==='Canvas')&&node.props?.key==='name-text'),meta=desc.find(node=>node.type==='Text'&&node.props?.key==='asset-meta'),icon=desc.find(node=>node.props?.key==='asset-icon'||node.props?.key==='asset-image'||node.props?.key==='asset-fallback'),price=desc.find(node=>node.type==='Text'&&node.props?.key==='price'),percent=desc.find(node=>node.type==='Text'&&node.props?.key==='percent'),graph=desc.find(node=>node.type==='Canvas'&&node.props?.key==='asset-chart')
-    assert(nameText&&meta&&icon&&price&&percent&&graph,family+' row '+i+' contains measured column elements')
+    assert(nameText&&(family==='small'||meta)&&icon&&price&&percent&&graph,family+' row '+i+' contains measured column elements')
     assert(!desc.some(node=>node.type==='Text'&&node.props?.key==='unit'),family+' row '+i+' does not render a unit below the quote')
     assert(!desc.some(node=>node.type==='Circle'&&node.props?.key==='market-status-dot'),family+' row '+i+' has no status dot')
     if(family==='small'){
@@ -41,8 +41,8 @@ for(const [family,width,height,expected] of [['small',158,170,4],['medium',338,1
       assert(name&&!/[\r\n]/.test(name));
       assert(buttons[i].props.accessibilityLabel.includes(rows[i].price));
       assert.equal(icon.props.frame.width,icon.props.frame.height);
-      assert.equal(nameText.props.frame.height,draw.COMPACT.nameHeight*plan.scale);
-      assert.equal(meta.props.position.x,nameText.props.position.x);
+      assert.equal(nameText.props.frame.height,draw.GEOMETRY.row*plan.scale);
+      assert.equal(nameText.props.position.y,icon.props.position.y);
       continue;
     }
     if(i===0){

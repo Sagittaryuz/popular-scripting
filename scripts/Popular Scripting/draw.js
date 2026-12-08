@@ -18,11 +18,13 @@ const NAME_TOP=ICON_TOP,NAME_HEIGHT=ICON/2,META_TOP=ICON_TOP+ICON/2,META_HEIGHT=
 export const GEOMETRY=Object.freeze({column:COLUMN,columnGap:COLUMN_GAP,row:ROW,gap:2/3,icon:ICON,iconTop:ICON_TOP,iconLeft:ICON_LEFT,iconColumn:COL1,col1:COL1,col1X:COL1_X,col2:COL2,col2X:COL2_X,col3:COL3,col3X:COL3_X,col4:COL4,col4X:COL4_X,colGap:COL_GAP,detail:COL3_X,blockWidth:COL3,blockTop:BLOCK_TOP,blockHeight:BLOCK_HEIGHT,blockCenter:BLOCK_CENTER,name:COL2,nameX:COL2_X,nameTop:NAME_TOP,nameHeight:NAME_HEIGHT,nameTextMax:NAME_TEXT_MAX,code:COL2,codeX:COL2_X,codeTop:META_TOP,codeHeight:META_HEIGHT,date:COL2,dateX:COL2_X,dateTop:META_TOP,dateHeight:META_HEIGHT,price:COL4,priceX:COL4_X,unit:COL4,unitX:COL4_X,timeX:COL2_X,time:COL2,graph:COL3,graphX:COL3_X,graphHeight:GRAPH_HEIGHT,percent:COL4,percentX:COL4_X,top:TOP,middle:MIDDLE,bottom:BOTTOM,line1Top:LINE1_TOP,line2Top:LINE2_TOP,graphTop:GRAPH_TOP,monthTop:MONTH_TOP,line3Top:LINE3_TOP});
 export const COMPACT=Object.freeze({icon:17,iconLeft:2,iconTop:9.5,nameX:22,name:54,nameTop:5,nameHeight:13,dateX:22,date:54,dateTop:18,dateHeight:13,graphX:78,graph:22,priceX:103,price:43,priceTop:4,priceHeight:14,percentTop:18,percentHeight:13});
 export const COMPACT_NAME_SIZE=9.5;
-export function drawCompactName(ctx,size,value,scale){
+function drawCompactLine(ctx,size,value,scale,font,color,y){
+  ctx.font={name:font.name,size:font.size*scale};
+  ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle=color;
+  // Adjust spacing only. Both lines are drawn on the same canvas and share
+  // its anchor convention instead of mixing native Text and Canvas baselines.
   // One shared face and baseline. Fit by inter-character advance, never by
   // shrinking the font or by truncating the original display name.
-  ctx.font={name:'AvenirNextCondensed-DemiBold',size:COMPACT_NAME_SIZE*scale};
-  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#F0F3F7';
   const glyphs=Array.from(String(value).normalize('NFC'));
   if(!glyphs.length)return {tracking:0,width:0};
   const metrics=glyphs.map(g=>ctx.measureText(g));
@@ -37,16 +39,27 @@ export function drawCompactName(ctx,size,value,scale){
     offset+=advances[i];
   }
   factor=Math.max(0,Math.min(1,factor));
-  // Shared reference metrics keep accented and unaccented names on the same baseline.
-  const ref=ctx.measureText('H');
-  const baseline=(size.height+(ref.actualBoundingBoxAscent||COMPACT_NAME_SIZE*.72*scale)-(ref.actualBoundingBoxDescent||0))/2;
   let x=left,width=0;
   glyphs.forEach((g,i)=>{
-    ctx.fillText(g,x,baseline);
+    ctx.fillText(g,x,y);
     width=Math.max(width,x+inkRight(metrics[i]));
     x+=advances[i]*factor;
   });
   return {tracking:factor-1,width};
+}
+const compactNameFont={name:'AvenirNextCondensed-DemiBold',size:COMPACT_NAME_SIZE};
+const compactMetaFont={name:'AvenirNext-Medium',size:6.8};
+export function drawCompactIdentity(ctx,size,name,meta,scale){
+  const center=size.height/2;
+  const gap=1.45*scale;
+  // The center of the row is the division between the two lines.
+  const nameY=center-gap-compactNameFont.size*scale;
+  const metaY=center+gap;
+  return {center,gap,nameY,metaY,name:drawCompactLine(ctx,size,name,scale,compactNameFont,'#F0F3F7',nameY),
+    meta:drawCompactLine(ctx,size,meta,scale,compactMetaFont,'#A7ABB1',metaY)};
+}
+export function drawCompactName(ctx,size,name,scale){
+  return drawCompactLine(ctx,size,name,scale,compactNameFont,'#F0F3F7',0);
 }
 export function layout(family,width,height){
   if(!Number.isFinite(width)||!Number.isFinite(height)||width<=12||height<=8)throw Error('Dimensão inválida');

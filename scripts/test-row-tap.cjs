@@ -35,7 +35,7 @@ for(const [family,width,height,expected] of [['small',158,158,4],['medium',338,1
     const price=desc.find(node=>node.type==='Text'&&node.props?.key==='price')
     const percent=desc.find(node=>node.type==='Text'&&node.props?.key==='percent')
     const unit=desc.find(node=>node.type==='Text'&&node.props?.key==='unit')
-    assert(nameText&&meta&&icon&&graph&&price&&percent&&!unit,family+' row '+i+' contains the four columns without a unit line')
+    assert(nameText&&(family==='small'||meta)&&icon&&graph&&price&&percent&&!unit,family+' row '+i+' contains the four columns without a unit line')
     assert(!desc.some(node=>node.type==='Circle'&&node.props?.key==='market-status-dot'),family+' row '+i+' has no status dot consuming identity width')
     if(rows[i].asset.code==='USD/BRL')assert.equal(icon.type,'Canvas')
     if(family==='small'){
