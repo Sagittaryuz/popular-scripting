@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "verifiedAt": "2026-12-04T08:34:50.701980Z",
+  "verifiedAt": "2026-12-08T00:30:04.166409Z",
   "series": {
     "CUB_GO": {
       "instrument": "CUB-GO-R1-N-CUB2006",
@@ -106,30 +106,6 @@
       "state": "GO",
       "observations": [
         {
-          "period": "2026-08-29",
-          "periodStart": "2026-08-23",
-          "value": 6.67,
-          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
-          "stations": 137,
-          "min": 5.99,
-          "max": 7.99,
-          "geography": "GO",
-          "noMunicipalResult": true,
-          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-2026.xlsx"
-        },
-        {
-          "period": "2026-09-05",
-          "periodStart": "2026-08-30",
-          "value": 6.65,
-          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
-          "stations": 133,
-          "min": 5.63,
-          "max": 7.99,
-          "geography": "GO",
-          "noMunicipalResult": true,
-          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-2026.xlsx"
-        },
-        {
           "period": "2026-09-12",
           "periodStart": "2026-09-06",
           "value": 6.78,
@@ -181,13 +157,13 @@
           "period": "2026-10-10",
           "periodStart": "2026-10-04",
           "value": 7.36,
-          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-10-04_2026-10-10.xlsx",
+          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
           "stations": 140,
           "min": 6.35,
           "max": 8.09,
           "geography": "GO",
           "noMunicipalResult": true,
-          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-10-04_2026-10-10.xlsx"
+          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-2026.xlsx"
         },
         {
           "period": "2026-10-17",
@@ -253,9 +229,33 @@
           "period": "2026-11-21",
           "periodStart": "2026-11-15",
           "value": 7.14,
-          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
+          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx",
           "stations": 133,
           "min": 6.37,
+          "max": 7.99,
+          "geography": "GO",
+          "noMunicipalResult": true,
+          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx"
+        },
+        {
+          "period": "2026-11-28",
+          "periodStart": "2026-11-22",
+          "value": 7.07,
+          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
+          "stations": 143,
+          "min": 6.19,
+          "max": 7.99,
+          "geography": "GO",
+          "noMunicipalResult": true,
+          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-2026.xlsx"
+        },
+        {
+          "period": "2026-12-05",
+          "periodStart": "2026-11-29",
+          "value": 6.92,
+          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
+          "stations": 136,
+          "min": 5.99,
           "max": 7.99,
           "geography": "GO",
           "noMunicipalResult": true,
@@ -264,7 +264,7 @@
       ],
       "product": "OLEO DIESEL S10",
       "priceKind": "retail-mean",
-      "verifiedAt": "2026-11-24T06:56:57.161779Z"
+      "verifiedAt": "2026-12-08T00:30:04.166409Z"
     },
     "IPCA": {
       "instrument": "BCB-SGS-433",
