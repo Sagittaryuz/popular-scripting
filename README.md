@@ -579,3 +579,7 @@ Os arquivos `validation/widget-preview-0.2.30-local.svg`,
 `validation/widget-preview-0.2.30-local.png` e o JSON adjacente são evidência
 fixture-only e demonstrativa, não uma cotação ao vivo. O iPhone nativo não
 foi testado.
+
+### 0.2.70
+
+- Widget Ativos 2×2: cotações claras sem cápsulas, ícones menores, gráficos mais leves e cores da variação preservadas. Nomes usam fonte e altura comuns, com espaçamento entre caracteres calculado para a largura disponível. Fundo, margens, fontes de dados e toques permanecem os mesmos.

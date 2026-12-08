@@ -10,10 +10,10 @@ assert.match(previewSVG,/API SVG body: BBAS3\/BBDC4/,'the preview identifies its
 assert.match(view,/function apiSVG\(row:any\)/,'API SVG metadata has a native rendering path');
 assert.match(view,/iconSVGCode/,'the view consumes validated inline SVG returned by the engine');
 assert.match(view,/const FALLBACK_BADGE_CODES=Object\.freeze\(\['BBAS3','BBDC4','IBOV','DOW_JONES','BTC\/USD'/,'published assets have explicit fallback badges even when a remote SVG URL is present');
-assert.match(view,/function fallbackIcon\(row:any,plan:any,rowPlan:any,positioned=true\)/,'the fallback is a reusable native view rather than a preview-only substitute');
+assert.match(view,/function fallbackIcon\(row:any,plan:any,rowPlan:any,positioned=true,geometry=G\)/,'the fallback is a reusable native view rather than a preview-only substitute');
 assert.match(view,/<SVG key="asset-inline-svg" code=\{remoteSvg\}/,'SVG logos are rendered from validated inline API code without a proxy');
 const remoteBranch=view.indexOf('{remoteSvg?<ZStack');
-const fallbackBeforeSVG=view.indexOf('{fallbackIcon(row,plan,rowPlan,true)}');
+const fallbackBeforeSVG=view.indexOf('{fallbackIcon(row,plan,rowPlan,true,cells)}');
 const remoteRenderer=view.indexOf('<SVG key="asset-inline-svg"',remoteBranch);
 assert(remoteBranch>=0&&fallbackBeforeSVG>=0&&remoteRenderer>fallbackBeforeSVG,'a failed inline SVG leaves the neutral badge visible as a sibling outside the mask');
 assert.doesNotMatch(view,/fallbackIcon\(row,plan,rowPlan,false\)/,'the fallback is never placed inside the SVG mask');

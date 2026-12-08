@@ -15,6 +15,17 @@ for(const [family,width,height] of [['small',158,158],['medium',338,170],['large
  const tree=PopularView({model:{family,rows,api,status:{label:'fixture'}},width,height}),buttons=tree.children.filter(n=>n.type==='Button'),widths=[];
  for(const [i,button] of buttons.entries()){
   const nodes=button.children[0].children,find=key=>nodes.find(n=>n.props?.key===key),capsule=find('price-capsule'),price=find('price'),icon=find('asset-icon')||find('asset-fallback'),chart=find('asset-chart'),percent=find('percent');
+  if(family==='small'){
+    assert(!capsule&&price&&icon&&chart&&percent);
+    assert.equal(price.props.foregroundStyle,'#F0F3F7');
+    assert.equal(price.props.frame.alignment,'trailing');
+    assert.equal(percent.props.foregroundStyle,movementColor(rows[i]));
+    assert.equal(percent.props.fontWeight,'bold');
+    assert.equal(draw(chart).ctx.strokeStyle,movementColor(rows[i]));
+    assert(left(price)>right(chart)&&bottom(price)<=top(percent)+1e-8);
+    assert.equal(price.children.join(''),rows[i].price);
+    continue;
+  }
   assert(capsule&&price&&icon&&chart&&percent);widths.push(capsule.props.frame.width);
   near(capsule.props.frame.height,icon.props.frame.height/2,'capsule is half the actual icon height');
   near(top(capsule),top(icon),'capsule and icon share their top');
@@ -35,6 +46,21 @@ for(const [family,width,height] of [['small',158,158],['medium',338,170],['large
   const a=luminance(color.slice(1)),b=luminance(price.props.foregroundStyle.slice(1));assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'text contrast passes 4.5:1 for all movement colors');
  }
  assert(widths.every(w=>w===widths[0]),'all assets use equal capsule widths');measurements.push({family,width,height,rows:buttons.length,capsuleWidth:widths[0]});
+}
+const {drawCompactName,COMPACT,COMPACT_NAME_SIZE}=load('draw.js'),{createCanvas:make}=require('@napi-rs/canvas');
+for(const scale of [.82,1,1.15]){
+ const canvas=make(128,40),ctx=canvas.getContext('2d'),group=[];
+ for(const name of ['IBOVESPA','DOW JONES','DÓLAR','BRENT','SOJA JATAÍ GO','Brent futuro Jan-2027'.toUpperCase()]){
+   const drawn=[];
+   const proxy=new Proxy(ctx,{get(o,k){if(k==='fillText')return(g,x,y)=>drawn.push([g,x,y]);const v=o[k];return typeof v==='function'?v.bind(o):v;},
+     set(o,k,v){if(k==='font'&&typeof v==='object'){assert.equal(v.size,COMPACT_NAME_SIZE*scale);o.font='bold '+v.size+'px Segoe UI';}else o[k]=v;return true;}});
+   const result=drawCompactName(proxy,{width:COMPACT.name*scale,height:COMPACT.nameHeight*scale},name,scale);
+   assert.equal(drawn.map(g=>g[0]).join(''),name,'No letter was dropped and no ellipsis is added');
+   assert(result.width<=COMPACT.name*scale&&result.tracking<=0);
+   assert(drawn.every((glyph,i)=>i===0||glyph[1]>drawn[i-1][1]),'Letter positions advance left to right');
+   group.push(drawn[0][2]);
+ }
+ assert(group.every(b=>b===group[0]),'All names share the same baseline');
 }
 assert.equal(P.height,13);assert.equal(P.width,36);assert.equal(P.top,G.iconTop);
 console.log('PASS price capsules: half icon height, common top/width, chart colors, round ends, centered inset text, contrast, no chart/variation overlap, positive/negative/neutral/missing and 5 sizes.',measurements);

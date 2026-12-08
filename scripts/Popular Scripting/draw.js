@@ -16,6 +16,38 @@ export const PRICE_CAPSULE=Object.freeze({width:COL4,height:ICON/2,top:ICON_TOP,
 const BLOCK_TOP=0,BLOCK_HEIGHT=ROW,BLOCK_CENTER=BLOCK_TOP+BLOCK_HEIGHT/2;
 const NAME_TOP=ICON_TOP,NAME_HEIGHT=ICON/2,META_TOP=ICON_TOP+ICON/2,META_HEIGHT=ICON/2,GRAPH_TOP=5,MONTH_TOP=31,LINE1_TOP=5,LINE2_TOP=ICON_TOP+ICON/2,LINE3_TOP=16.5;
 export const GEOMETRY=Object.freeze({column:COLUMN,columnGap:COLUMN_GAP,row:ROW,gap:2/3,icon:ICON,iconTop:ICON_TOP,iconLeft:ICON_LEFT,iconColumn:COL1,col1:COL1,col1X:COL1_X,col2:COL2,col2X:COL2_X,col3:COL3,col3X:COL3_X,col4:COL4,col4X:COL4_X,colGap:COL_GAP,detail:COL3_X,blockWidth:COL3,blockTop:BLOCK_TOP,blockHeight:BLOCK_HEIGHT,blockCenter:BLOCK_CENTER,name:COL2,nameX:COL2_X,nameTop:NAME_TOP,nameHeight:NAME_HEIGHT,nameTextMax:NAME_TEXT_MAX,code:COL2,codeX:COL2_X,codeTop:META_TOP,codeHeight:META_HEIGHT,date:COL2,dateX:COL2_X,dateTop:META_TOP,dateHeight:META_HEIGHT,price:COL4,priceX:COL4_X,unit:COL4,unitX:COL4_X,timeX:COL2_X,time:COL2,graph:COL3,graphX:COL3_X,graphHeight:GRAPH_HEIGHT,percent:COL4,percentX:COL4_X,top:TOP,middle:MIDDLE,bottom:BOTTOM,line1Top:LINE1_TOP,line2Top:LINE2_TOP,graphTop:GRAPH_TOP,monthTop:MONTH_TOP,line3Top:LINE3_TOP});
+export const COMPACT=Object.freeze({icon:17,iconLeft:2,iconTop:9.5,nameX:22,name:54,nameTop:5,nameHeight:13,dateX:22,date:54,dateTop:18,dateHeight:13,graphX:78,graph:22,priceX:103,price:43,priceTop:4,priceHeight:14,percentTop:18,percentHeight:13});
+export const COMPACT_NAME_SIZE=9.5;
+export function drawCompactName(ctx,size,value,scale){
+  // One shared face and baseline. Fit by inter-character advance, never by
+  // shrinking the font or by truncating the original display name.
+  ctx.font={name:'AvenirNextCondensed-DemiBold',size:COMPACT_NAME_SIZE*scale};
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#F0F3F7';
+  const glyphs=Array.from(String(value).normalize('NFC'));
+  if(!glyphs.length)return {tracking:0,width:0};
+  const metrics=glyphs.map(g=>ctx.measureText(g));
+  const advances=metrics.map(m=>m.width);
+  const inkRight=m=>Number.isFinite(m.actualBoundingBoxRight)?m.actualBoundingBoxRight:m.width;
+  const left=Math.max(...metrics.map(m=>m.actualBoundingBoxLeft||0),0);
+  const limit=Math.max(0,size.width-.6*scale);
+  let offset=0,factor=1;
+  for(let i=0;i<metrics.length;i++){
+    const right=inkRight(metrics[i]);
+    if(offset>0&&right>0)factor=Math.min(factor,(limit-left-right)/offset);
+    offset+=advances[i];
+  }
+  factor=Math.max(0,Math.min(1,factor));
+  // Shared reference metrics keep accented and unaccented names on the same baseline.
+  const ref=ctx.measureText('H');
+  const baseline=(size.height+(ref.actualBoundingBoxAscent||COMPACT_NAME_SIZE*.72*scale)-(ref.actualBoundingBoxDescent||0))/2;
+  let x=left,width=0;
+  glyphs.forEach((g,i)=>{
+    ctx.fillText(g,x,baseline);
+    width=Math.max(width,x+inkRight(metrics[i]));
+    x+=advances[i]*factor;
+  });
+  return {tracking:factor-1,width};
+}
 export function layout(family,width,height){
   if(!Number.isFinite(width)||!Number.isFinite(height)||width<=12||height<=8)throw Error('Dimensão inválida');
   const wide=family!=='small',large=family==='large',contentWidth=wide?304:146;
@@ -77,10 +109,10 @@ export function monthBand(curve){
 }
 function rgba(hex,a){return `rgba(${parseInt(hex.slice(1,3),16)},${parseInt(hex.slice(3,5),16)},${parseInt(hex.slice(5,7),16)},${a})`;}
 // Path commands and explicit RGBA only: no Canvas text, gradients or 8-digit hex.
-export function drawCurve(ctx,size,plan,color){
+export function drawCurve(ctx,size,plan,color,quiet=false){
   const sx=size.width/plan.width,sy=size.height/GEOMETRY.graphHeight;
   const path=points=>{ctx.beginPath();points.forEach((p,i)=>i&&!p.breakBefore?ctx.lineTo(p.x*sx,p.y*sy):ctx.moveTo(p.x*sx,p.y*sy));};
   for(const guide of plan.months.lines){ctx.beginPath();ctx.moveTo(guide.x*sx,.5*sy);ctx.lineTo(guide.x*sx,(GEOMETRY.graphHeight-.5)*sy);ctx.strokeStyle='rgba(255,255,255,0.20)';ctx.lineWidth=.45*sx;ctx.stroke();}
-  for(const {polygon,alpha} of plan.strips){path(polygon);ctx.closePath();ctx.fillStyle=rgba(color,alpha);ctx.fill();}
-  if(plan.points.length){path(plan.points);ctx.strokeStyle=color;ctx.lineWidth=.7*sx;ctx.stroke();}
+  for(const {polygon,alpha} of plan.strips){path(polygon);ctx.closePath();ctx.fillStyle=rgba(color,quiet?alpha*.52:alpha);ctx.fill();}
+  if(plan.points.length){path(plan.points);ctx.strokeStyle=color;ctx.lineWidth=(quiet?.65:.7)*sx;ctx.stroke();}
 }

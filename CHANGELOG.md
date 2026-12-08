@@ -558,3 +558,7 @@ Versões anteriores: README e tags `v0.1.1` a `v0.1.3`.
 - Corrige dólar cinza quando metadados novos não têm base histórica próxima: recupera a última janela24h completa, inclusive em cache frio.
 - Preserva cache confiável mais recente e mantém preço, horário, percentual e gráfico coerentes.
 - Mostra data/hora da leitura preservada e corrige orientação de atualização remota.
+
+### 0.2.70
+
+- Widget Ativos 2×2: cotações claras sem cápsulas, ícones menores, gráficos mais leves e cores da variação preservadas. Nomes usam fonte e altura comuns, com espaçamento entre caracteres calculado para a largura disponível. Fundo, margens, fontes de dados e toques permanecem os mesmos.

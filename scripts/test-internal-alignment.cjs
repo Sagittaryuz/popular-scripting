@@ -32,10 +32,19 @@ for(const [family,width,height,expected] of [['small',158,170,4],['medium',338,1
   const plan=draw.layout(family,width,height)
   for(let i=0;i<expected;i++){
     const content=buttons[i].children.find(node=>node.type==='ZStack'),desc=walk(content)
-    const nameText=desc.find(node=>node.type==='Text'&&node.props?.key==='name-text'),meta=desc.find(node=>node.type==='Text'&&node.props?.key==='asset-meta'),icon=desc.find(node=>node.props?.key==='asset-icon'||node.props?.key==='asset-image'||node.props?.key==='asset-fallback'),price=desc.find(node=>node.type==='Text'&&node.props?.key==='price'),percent=desc.find(node=>node.type==='Text'&&node.props?.key==='percent'),graph=desc.find(node=>node.type==='Canvas'&&node.props?.key==='asset-chart')
+    const nameText=desc.find(node=>(node.type==='Text'||node.type==='Canvas')&&node.props?.key==='name-text'),meta=desc.find(node=>node.type==='Text'&&node.props?.key==='asset-meta'),icon=desc.find(node=>node.props?.key==='asset-icon'||node.props?.key==='asset-image'||node.props?.key==='asset-fallback'),price=desc.find(node=>node.type==='Text'&&node.props?.key==='price'),percent=desc.find(node=>node.type==='Text'&&node.props?.key==='percent'),graph=desc.find(node=>node.type==='Canvas'&&node.props?.key==='asset-chart')
     assert(nameText&&meta&&icon&&price&&percent&&graph,family+' row '+i+' contains measured column elements')
     assert(!desc.some(node=>node.type==='Text'&&node.props?.key==='unit'),family+' row '+i+' does not render a unit below the quote')
     assert(!desc.some(node=>node.type==='Circle'&&node.props?.key==='market-status-dot'),family+' row '+i+' has no status dot')
+    if(family==='small'){
+      const name=nameText.props.accessibilityLabel;
+      assert(name&&!/[\r\n]/.test(name));
+      assert(buttons[i].props.accessibilityLabel.includes(rows[i].price));
+      assert.equal(icon.props.frame.width,icon.props.frame.height);
+      assert.equal(nameText.props.frame.height,draw.COMPACT.nameHeight*plan.scale);
+      assert.equal(meta.props.position.x,nameText.props.position.x);
+      continue;
+    }
     if(i===0){
       assert.equal(nameText.props.font,10.5*plan.scale,family+' long name keeps the shared font size')
       assert.equal(nameText.props.frame.width,G.name*plan.scale,family+' long name uses the complete identity width')

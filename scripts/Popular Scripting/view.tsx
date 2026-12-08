@@ -3,7 +3,7 @@ import { pageRows } from './pagination'
 import { assets } from './assets'
 import { approvedIcons } from './approved-icons'
 import { drawBadge } from './badges'
-import { GEOMETRY as G, PRICE_CAPSULE as P, layout, place, placeInBlock, movementColor, curvePlan, monthBand, drawCurve, drawPriceCapsule } from './draw'
+import { GEOMETRY as G, PRICE_CAPSULE as P, layout, place, placeInBlock, movementColor, curvePlan, monthBand, drawCurve, drawPriceCapsule, COMPACT as C, drawCompactName } from './draw'
 import { RefreshAssetsOnTap } from './app_intents'
 import { assetMarketStatus } from './market-status'
 const images:Record<string,UIImage|null|undefined>={}
@@ -65,8 +65,8 @@ function apiSVG(row:any){
   return code
 }
 const FALLBACK_BADGE_CODES=Object.freeze(['BBAS3','BBDC4','IBOV','DOW_JONES','BTC/USD','SOJA_JATAI_GO','CUB_GO','IPCA','DIESEL_S10','USD/BRL','BRENT'])
-function fallbackIcon(row:any,plan:any,rowPlan:any,positioned=true){
-  const code=row?.asset?.code,placement=positioned?place(rowPlan,G.iconLeft,G.iconTop,G.icon,G.icon):{frame:{width:G.icon*plan.scale,height:G.icon*plan.scale}}
+function fallbackIcon(row:any,plan:any,rowPlan:any,positioned=true,geometry=G){
+  const code=row?.asset?.code,placement=positioned?place(rowPlan,geometry.iconLeft,geometry.iconTop,geometry.icon,geometry.icon):{frame:{width:geometry.icon*plan.scale,height:geometry.icon*plan.scale}}
   if(approvedIcons[code]&&images[code])return <Image key="asset-image" image={images[code]} resizable aspectRatio={{value:1,contentMode:"fit"}} renderingMode="original" {...placement}/>
   if(FALLBACK_BADGE_CODES.includes(code))return <Canvas key="asset-icon" opaque={false} {...placement} draw={(ctx,size)=>{ctx.scale(size.width/26,size.height/26);drawBadge(ctx,code)}}/>
   if(images[code])return <Image key="asset-image" image={images[code]} resizable aspectRatio={{value:1,contentMode:"fit"}} renderingMode="original" {...placement}/>
@@ -74,7 +74,7 @@ function fallbackIcon(row:any,plan:any,rowPlan:any,positioned=true){
 }
 export function PopularView({model,width,height}:{model:any;width:number;height:number}){
   for(const [key,value] of Object.entries({...assets,...approvedIcons}))if(!images[key]){const image=UIImage.fromBase64String(value as string);if(image)images[key]=image}
-  const plan=layout(model.family,width,height)
+  const plan=layout(model.family,width,height),small=model.family==='small',cells=small?C:G
   // Use the model's presentation order. Legacy page state and the old
   // small-widget selection must not replace its first four/eight.
   const page=pageRows(model.rows,model.family,null,0),visibleRows=page.rows
@@ -86,9 +86,10 @@ export function PopularView({model,width,height}:{model:any;width:number;height:
     {images.background?<Image image={images.background} resizable renderingMode="original" frame={{width,height}}/>:null}
     {plan.large?label('title','Popular · '+model.status.label,0,-32,304,18,11,8,true):null}
     {visibleRows.map((row:any,i:number)=>{
-      const column=Math.floor(i/4),rowIndex=i%4,x=column*(G.column+G.columnGap),y=rowIndex*(G.row+G.gap),color=movementColor(row),curve=curvePlan(model.api,row),status=statusFor(row)
+      const column=Math.floor(i/4),rowIndex=i%4,x=column*(G.column+G.columnGap),y=rowIndex*(G.row+G.gap),color=movementColor(row),curve=curvePlan(model.api,row,cells.graph),status=statusFor(row)
       const band=monthBand(curve),remoteSvg=approvedIcons[row.asset?.code]?null:apiSVG(row),remoteIcon=approvedIcons[row.asset?.code]||remoteSvg?null:apiImage(row)
-      const meta=`${shortCode(row)} | ${observationDate(row.time)}`
+      const date=observationDate(row.time),unit=compactUnit(row).toLocaleUpperCase('pt-BR').replace('BRL/USD', 'R$/US$');
+      const meta=small?`${unit==='PONTOS'?'PTS':unit} · ${date.split(' ')[0]}`:`${shortCode(row)} | ${date}`
       const tradingLabel=tradingRangeLabel(curve.coverage)
       const chartUnavailableLabel=curve.status==='unavailable-24h'?'24h indisponível':'7d indisponível'
       const chartAccessibility=tradingLabel?' Gráfico '+tradingLabel+' de intervalos cotados; lacunas preservadas':curve.status==='unavailable-24h'?' Gráfico de 24 horas indisponível':curve.status==='unavailable-7d'?' Gráfico de 7 dias indisponível':''
@@ -100,18 +101,18 @@ export function PopularView({model,width,height}:{model:any;width:number;height:
         accessibilityLabel={`Atualizar indicadores. ${row.name}. ${shortCode(row)}. ${row.price}. ${row.percent}. ${row.unit}. ${row.time}. ${status.accessibility}.${row.recovered?' Última janela de 24 horas confiável preservada; cotação mais recente sem base suficiente.':''}${chartAccessibility}`}
         frame={rowFrame} position={rowPosition}>
         <ZStack alignment="topLeading" frame={rowFrame}>
-        {fallbackIcon(row,plan,rowPlan,true)}
-        {remoteSvg?<ZStack key="asset-remote-svg-mask" alignment="topLeading" {...place(rowPlan,G.iconLeft,G.iconTop,G.icon,G.icon)} mask={<Circle fill="white" frame={{width:G.icon*plan.scale,height:G.icon*plan.scale}}/>}>
-          <SVG key="asset-inline-svg" code={remoteSvg} resizable aspectRatio={{value:1,contentMode:"fit"}} renderingMode="original" frame={{width:G.icon*plan.scale,height:G.icon*plan.scale}}/>
-        </ZStack> :remoteIcon?<ZStack key="asset-remote-mask" alignment="topLeading" {...place(rowPlan,G.iconLeft,G.iconTop,G.icon,G.icon)} mask={<Circle fill="white" frame={{width:G.icon*plan.scale,height:G.icon*plan.scale}}/>}>
-          <Image key="asset-remote" image={remoteIcon} resizable aspectRatio={{value:1,contentMode:"fit"}} renderingMode="original" frame={{width:G.icon*plan.scale,height:G.icon*plan.scale}}/>
+        {fallbackIcon(row,plan,rowPlan,true,cells)}
+        {remoteSvg?<ZStack key="asset-remote-svg-mask" alignment="topLeading" {...place(rowPlan,cells.iconLeft,cells.iconTop,cells.icon,cells.icon)} mask={<Circle fill="white" frame={{width:cells.icon*plan.scale,height:cells.icon*plan.scale}}/>}>
+          <SVG key="asset-inline-svg" code={remoteSvg} resizable aspectRatio={{value:1,contentMode:"fit"}} renderingMode="original" frame={{width:cells.icon*plan.scale,height:cells.icon*plan.scale}}/>
+        </ZStack> :remoteIcon?<ZStack key="asset-remote-mask" alignment="topLeading" {...place(rowPlan,cells.iconLeft,cells.iconTop,cells.icon,cells.icon)} mask={<Circle fill="white" frame={{width:cells.icon*plan.scale,height:cells.icon*plan.scale}}/>}>
+          <Image key="asset-remote" image={remoteIcon} resizable aspectRatio={{value:1,contentMode:"fit"}} renderingMode="original" frame={{width:cells.icon*plan.scale,height:cells.icon*plan.scale}}/>
         </ZStack> :null}
-        <Text key="name-text" font={NAME_FONT*plan.scale} fontWeight="bold" foregroundStyle="white"
-          lineLimit={1} minScaleFactor={NAME_MIN_SCALE} {...place(rowPlan,G.nameX,G.nameTop,G.name,G.nameHeight,'leading')}>{displayName(row)}</Text>
-        {cellLabel('asset-meta',meta,G.dateX,G.dateTop,G.date,G.dateHeight,META_FONT,3.4,false,'#96969C',false,'bottomLeading')}
-        <Canvas key="asset-chart" opaque={false} {...placeInBlock(rowPlan,G.graphX,G.graphTop,G.graph,G.graphHeight)} draw={(ctx,size)=>drawCurve(ctx,size,curve,color)}/>
-        {!curve.points.length?cellLabel('missing',chartUnavailableLabel,G.graphX,G.graphTop,G.graph,G.graphHeight,4.2,3.2,false,'#96969C'):null}
-        {band.width>0&&band.labels.length>0?<ZStack key="month-band" alignment="topLeading" {...placeInBlock(rowPlan,G.graphX+band.left,G.monthTop,band.width,5)}>
+        {small?<Canvas key="name-text" opaque={false} accessibilityLabel={displayName(row)} {...placeInBlock(rowPlan,C.nameX,C.nameTop,C.name,C.nameHeight)} draw={(ctx,size)=>drawCompactName(ctx,size,displayName(row),plan.scale)}/>:<Text key="name-text" font={NAME_FONT*plan.scale} fontWeight="bold" foregroundStyle="white"
+          lineLimit={1} minScaleFactor={NAME_MIN_SCALE} {...place(rowPlan,G.nameX,G.nameTop,G.name,G.nameHeight,'leading')}>{displayName(row)}</Text>}
+        {cellLabel('asset-meta',meta,cells.dateX,cells.dateTop,cells.date,cells.dateHeight,small?6.8:META_FONT,small?5:3.4,false,small?'#A7ABB1':'#96969C',false,'bottomLeading')}
+        <Canvas key="asset-chart" opaque={false} {...placeInBlock(rowPlan,cells.graphX,G.graphTop,cells.graph,G.graphHeight)} draw={(ctx,size)=>drawCurve(ctx,size,curve,color,small)}/>
+        {!curve.points.length?cellLabel('missing',chartUnavailableLabel,cells.graphX,G.graphTop,cells.graph,G.graphHeight,4.2,3.2,false,'#96969C'):null}
+        {band.width>0&&band.labels.length>0?<ZStack key="month-band" alignment="topLeading" {...placeInBlock(rowPlan,cells.graphX+band.left,G.monthTop,band.width,5)}>
           <ZStack alignment="topLeading" frame={{width:band.width*plan.scale,height:5*plan.scale}} clipped
             mask={<Rectangle fill="white" frame={{width:band.width*plan.scale,height:5*plan.scale}}/>}>
             {band.labels.map((month:any,j:number)=><Text key={'month-'+j} font={5*plan.scale} foregroundStyle={color}
@@ -119,10 +120,10 @@ export function PopularView({model,width,height}:{model:any;width:number;height:
               position={{x:(month.x+7)*plan.scale,y:2.5*plan.scale}}>{month.text}</Text>)}
           </ZStack>
         </ZStack>:null}
-        <Canvas key="price-capsule" opaque={false} {...placeInBlock(rowPlan,G.priceX,P.top,P.width,P.height)} draw={(ctx,size)=>drawPriceCapsule(ctx,size,color)}/>
-        {cellLabel('price',row.price,G.priceX+P.inset,P.top,P.width-2*P.inset,P.height,PRICE_FONT,PRICE_MIN,true,'#000000',false,'center')}
-        {cellLabel('percent',row.percent,G.percentX,G.line2Top,G.percent,G.middle,META_FONT,3.4,false,color,true,'bottomTrailing')}
-        {rowIndex<3?<Rectangle key="divider" fill="rgba(255,255,255,0.13)" {...place({...plan,x:0,y:0},0,G.row,G.column,G.gap)}/>:null}
+        {small?null:<Canvas key="price-capsule" opaque={false} {...placeInBlock(rowPlan,G.priceX,P.top,P.width,P.height)} draw={(ctx,size)=>drawPriceCapsule(ctx,size,color)}/>}
+        {small?cellLabel('price',row.price,C.priceX,C.priceTop,C.price,C.priceHeight,11.5,7,true,'#F0F3F7',true):cellLabel('price',row.price,G.priceX+P.inset,P.top,P.width-2*P.inset,P.height,PRICE_FONT,PRICE_MIN,true,'#000000',false,'center')}
+        {small?cellLabel('percent',row.percent,C.priceX,C.percentTop,C.price,C.percentHeight,8,5,true,color,true):cellLabel('percent',row.percent,G.percentX,G.line2Top,G.percent,G.middle,META_FONT,3.4,false,color,true,'bottomTrailing')}
+        {rowIndex<3?<Rectangle key="divider" fill={small?"rgba(255,255,255,0.095)":"rgba(255,255,255,0.13)"} {...place({...plan,x:0,y:0},0,G.row,G.column,G.gap)}/>:null}
         </ZStack>
       </Button>
     })}

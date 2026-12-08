@@ -6,7 +6,7 @@ const definitions={},sdk={AppIntentManager:{register:definition=>{definitions[de
 const viewModule={exports:{}},createElement=(type,props,...children)=>typeof type==='function'?type({...props,children:children.flat(Infinity).filter(Boolean)}):({type,props:props||{},children:children.flat(Infinity).filter(Boolean)})
 vm.runInNewContext(bundle('view.tsx'),{module:viewModule,exports:viewModule.exports,require:()=>sdk,createElement,Date,URL,Storage:{get:()=>null,set:()=>true},UIImage:{fromBase64String:()=>null}})
 const drawModule={exports:{}};vm.runInNewContext(bundle('draw.js'),{module:drawModule,exports:drawModule.exports,Math,Number,Date,Intl,JSON})
-const {GEOMETRY:G,PRICE_CAPSULE:P,layout}=drawModule.exports,codes=['SELIC','IPCA','IBOV','USD/BRL','SOJA_JATAI_GO','CUB_GO','DIESEL_S10','BRENT']
+const {GEOMETRY:G,COMPACT:C,PRICE_CAPSULE:P,layout}=drawModule.exports,codes=['SELIC','IPCA','IBOV','USD/BRL','SOJA_JATAI_GO','CUB_GO','DIESEL_S10','BRENT']
 const inlineSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#345"/></svg>'
 const rows=codes.map((code,index)=>({asset:{code,...(code==='IPCA'?{iconSVGCode:inlineSVG}:{})},name:'Nome '+code,price:'1,00',percent:index%2?'-0,14%':'+0,82%',movement:index%2?-1:1,unit:'BRL',time:'27/10',chart:null}))
 const api={displayChart:chart=>chart,lineCoordinates:()=>[],monthLayout:()=>({labels:[],lines:[]}),gradientStrips:()=>[]}
@@ -20,7 +20,7 @@ for(const [family,width,height,expected] of [['small',158,158,4],['medium',338,1
   assert(buttons.every(button=>button.props.intent.name==='RefreshAssetsOnTap'))
   for(let i=0;i<expected;i++){
     const button=buttons[i],rowIndex=i%4,content=button.children.find(node=>node.type==='ZStack'),desc=walk(content)
-    const nameText=desc.find(node=>node.type==='Text'&&node.props?.key==='name-text')
+    const nameText=desc.find(node=>(node.type==='Text'||node.type==='Canvas')&&node.props?.key==='name-text')
     const meta=desc.find(node=>node.type==='Text'&&node.props?.key==='asset-meta')
     const icon=desc.find(node=>node.props?.key==='asset-icon'||node.props?.key==='asset-image'||node.props?.key==='asset-fallback')
     const remoteMask=desc.find(node=>node.type==='ZStack'&&node.props?.key==='asset-remote-svg-mask'),iconBox=remoteMask||icon
@@ -38,6 +38,20 @@ for(const [family,width,height,expected] of [['small',158,158,4],['medium',338,1
     assert(nameText&&meta&&icon&&graph&&price&&percent&&!unit,family+' row '+i+' contains the four columns without a unit line')
     assert(!desc.some(node=>node.type==='Circle'&&node.props?.key==='market-status-dot'),family+' row '+i+' has no status dot consuming identity width')
     if(rows[i].asset.code==='USD/BRL')assert.equal(icon.type,'Canvas')
+    if(family==='small'){
+      assert.equal(nameText.type,'Canvas');assert(nameText.props.accessibilityLabel);
+      assert.equal(nameText.props.frame.width,C.name*plan.scale);
+      assert.equal(iconBox.props.frame.width,C.icon*plan.scale);
+      assert.equal(iconBox.props.frame.height,C.icon*plan.scale);
+      assert.equal(graph.props.frame.width,C.graph*plan.scale);
+      assert.equal(price.props.frame.width,C.price*plan.scale);
+      assert.equal(price.props.frame.alignment,'trailing');
+      assert(box(nameText).right<box(graph).left&&box(graph).right<box(price).left);
+      assert.equal(button.props.frame.width,G.column*plan.scale);
+      assert.equal(button.props.frame.height,(rowIndex<3?G.row+G.gap:G.row)*plan.scaleY);
+      assert(button.props.accessibilityLabel.startsWith('Atualizar indicadores. '));
+      continue;
+    }
     assert.equal(nameText.props.frame.width,G.name*plan.scale)
     assert.equal(nameText.props.frame.alignment,'leading')
     assert.equal(nameText.props.minScaleFactor,0.5)

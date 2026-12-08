@@ -7,12 +7,12 @@ const model=fs.readFileSync(path.join(root,'model.ts'),'utf8');
 const engine=fs.readFileSync(path.join(root,'original-engine.js'),'utf8');
 const script=JSON.parse(fs.readFileSync(path.join(root,'script.json'),'utf8'));
 
-assert.equal(script.version,'0.2.69');
+assert.equal(script.version,'0.2.70');
 assert.match(view,/import \{ Button, Canvas, Circle, Image, Rectangle, SVG, Text, ZStack, Script \} from 'scripting'/);
 assert.match(view,/iconData/,'API-provided icon data has a render path');
 assert.match(view,/<SVG key="asset-inline-svg" code=\{remoteSvg\}/,'API-provided SVG logos use the native Scripting SVG.code renderer');
 assert.match(view,/iconSVGCode/,'the view consumes only validated SVG bodies from API metadata');
-assert.match(view,/fallbackIcon\(row,plan,rowPlan,true\)/,'remote SVG loading has a sibling fallback when native rendering fails');
+assert.match(view,/fallbackIcon\(row,plan,rowPlan,true,cells\)/,'remote SVG loading has a sibling fallback when native rendering fails');
 assert.match(view,/mask=\{<Circle/,'remote icons remain circular in the existing 26pt slot');
 assert.doesNotMatch(view,/market-status-dot/,'the source status dot is removed from the identity column');
 assert.match(engine,/icons\.brapi\.dev/,'the engine keeps the API logo host allowlist');
