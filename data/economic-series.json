@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "verifiedAt": "2026-12-08T00:30:04.166409Z",
+  "verifiedAt": "2026-12-09T07:40:14.691795Z",
   "series": {
     "CUB_GO": {
       "instrument": "CUB-GO-R1-N-CUB2006",
@@ -505,26 +505,6 @@
       "modality": "spot-Europe",
       "observations": [
         {
-          "period": "2026-07-28",
-          "value": 85.51,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
-        {
-          "period": "2026-07-29",
-          "value": 91.95,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
-        {
-          "period": "2026-07-30",
-          "value": 91.91,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
-        {
-          "period": "2026-07-31",
-          "value": 96.95,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
-        {
           "period": "2026-08-03",
           "value": 88.9,
           "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
@@ -947,15 +927,36 @@
         {
           "period": "2026-11-30",
           "value": 99.13,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         },
         {
           "period": "2026-12-01",
           "value": 98.28,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-02",
+          "value": 101.81,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-03",
+          "value": 99.52,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-04",
+          "value": 96.89,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-07",
+          "value": 95.19,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         }
       ],
-      "verifiedAt": "2026-12-04T08:34:50.701980Z"
+      "verifiedAt": "2026-12-09T07:40:14.691795Z",
+      "publishedAt": "2026-12-08"
     }
   }
 }
