@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "verifiedAt": "2026-12-10T01:29:12.141447Z",
+  "verifiedAt": "2026-12-12T04:10:41.276602Z",
   "series": {
     "CUB_GO": {
       "instrument": "CUB-GO-R1-N-CUB2006",
@@ -97,7 +97,7 @@
     "DIESEL_S10": {
       "instrument": "ANP-DIESEL-S10-REVENDA",
       "source": "ANP",
-      "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
+      "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-12-06_2026-12-12.xlsx",
       "currency": "BRL",
       "unit": "BRL/L",
       "frequency": "weekly",
@@ -105,18 +105,6 @@
       "municipality": "JATAI",
       "state": "GO",
       "observations": [
-        {
-          "period": "2026-09-12",
-          "periodStart": "2026-09-06",
-          "value": 6.78,
-          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
-          "stations": 139,
-          "min": 6.09,
-          "max": 7.99,
-          "geography": "GO",
-          "noMunicipalResult": true,
-          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-2026.xlsx"
-        },
         {
           "period": "2026-09-19",
           "periodStart": "2026-09-13",
@@ -229,13 +217,13 @@
           "period": "2026-11-21",
           "periodStart": "2026-11-15",
           "value": 7.14,
-          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx",
+          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx",
           "stations": 133,
           "min": 6.37,
           "max": 7.99,
           "geography": "GO",
           "noMunicipalResult": true,
-          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx"
+          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-2026.xlsx"
         },
         {
           "period": "2026-11-28",
@@ -260,11 +248,23 @@
           "geography": "GO",
           "noMunicipalResult": true,
           "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-2026.xlsx"
+        },
+        {
+          "period": "2026-12-12",
+          "periodStart": "2026-12-06",
+          "value": 6.84,
+          "sourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-12-06_2026-12-12.xlsx",
+          "stations": 126,
+          "min": 5.99,
+          "max": 7.99,
+          "geography": "GO",
+          "noMunicipalResult": true,
+          "municipalitySourceURL": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-12-06_2026-12-12.xlsx"
         }
       ],
       "product": "OLEO DIESEL S10",
       "priceKind": "retail-mean",
-      "verifiedAt": "2026-12-08T00:30:04.166409Z"
+      "verifiedAt": "2026-12-12T04:10:41.276602Z"
     },
     "IPCA": {
       "instrument": "BCB-SGS-433",
@@ -504,16 +504,6 @@
       "valueKind": "level",
       "modality": "spot-Europe",
       "observations": [
-        {
-          "period": "2026-08-04",
-          "value": 86.47,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
-        {
-          "period": "2026-08-05",
-          "value": 86.65,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
         {
           "period": "2026-08-06",
           "value": 89.65,
@@ -937,25 +927,36 @@
         {
           "period": "2026-12-03",
           "value": 99.52,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         },
         {
           "period": "2026-12-04",
           "value": 96.89,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         },
         {
           "period": "2026-12-07",
           "value": 95.19,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         },
         {
           "period": "2026-12-08",
           "value": 101.36,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-09",
+          "value": 95.7,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-10",
+          "value": 90.83,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         }
       ],
-      "verifiedAt": "2026-12-10T01:29:12.141447Z"
+      "verifiedAt": "2026-12-12T04:10:41.276602Z",
+      "publishedAt": "2026-12-11"
     }
   }
 }
