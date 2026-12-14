@@ -587,3 +587,7 @@ foi testado.
 ### 0.2.71
 
 - No 2×2, nome e unidade/data compartilham uma única referência vertical, com um vão curto no centro do ativo.
+
+### 0.2.72
+
+- No compacto, o ícone e a curva acompanham a altura visual de preço e variação, incluindo o espaço entre as linhas. A referência comum de 21,5 pt antes da escala foi estimada com Segoe UI e Arial, sem medição física no iPhone. O Canvas de 22,35 pt acomoda o traço de 0,65 pt e o recuo de 0,75 pt em cada extremo. Séries constantes continuam planas. O eixo horizontal e os demais formatos permanecem iguais.

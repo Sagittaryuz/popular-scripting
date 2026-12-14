@@ -16,7 +16,13 @@ export const PRICE_CAPSULE=Object.freeze({width:COL4,height:ICON/2,top:ICON_TOP,
 const BLOCK_TOP=0,BLOCK_HEIGHT=ROW,BLOCK_CENTER=BLOCK_TOP+BLOCK_HEIGHT/2;
 const NAME_TOP=ICON_TOP,NAME_HEIGHT=ICON/2,META_TOP=ICON_TOP+ICON/2,META_HEIGHT=ICON/2,GRAPH_TOP=5,MONTH_TOP=31,LINE1_TOP=5,LINE2_TOP=ICON_TOP+ICON/2,LINE3_TOP=16.5;
 export const GEOMETRY=Object.freeze({column:COLUMN,columnGap:COLUMN_GAP,row:ROW,gap:2/3,icon:ICON,iconTop:ICON_TOP,iconLeft:ICON_LEFT,iconColumn:COL1,col1:COL1,col1X:COL1_X,col2:COL2,col2X:COL2_X,col3:COL3,col3X:COL3_X,col4:COL4,col4X:COL4_X,colGap:COL_GAP,detail:COL3_X,blockWidth:COL3,blockTop:BLOCK_TOP,blockHeight:BLOCK_HEIGHT,blockCenter:BLOCK_CENTER,name:COL2,nameX:COL2_X,nameTop:NAME_TOP,nameHeight:NAME_HEIGHT,nameTextMax:NAME_TEXT_MAX,code:COL2,codeX:COL2_X,codeTop:META_TOP,codeHeight:META_HEIGHT,date:COL2,dateX:COL2_X,dateTop:META_TOP,dateHeight:META_HEIGHT,price:COL4,priceX:COL4_X,unit:COL4,unitX:COL4_X,timeX:COL2_X,time:COL2,graph:COL3,graphX:COL3_X,graphHeight:GRAPH_HEIGHT,percent:COL4,percentX:COL4_X,top:TOP,middle:MIDDLE,bottom:BOTTOM,line1Top:LINE1_TOP,line2Top:LINE2_TOP,graphTop:GRAPH_TOP,monthTop:MONTH_TOP,line3Top:LINE3_TOP});
-export const COMPACT=Object.freeze({icon:17,iconLeft:2,iconTop:9.5,nameX:22,name:54,nameTop:5,nameHeight:13,dateX:22,date:54,dateTop:18,dateHeight:13,graphX:78,graph:22,priceX:103,price:43,priceTop:4,priceHeight:14,percentTop:18,percentHeight:13});
+// Common compact ink envelope for price + change, including their gap.
+const QUOTE_INK=21.5,COMPACT_STROKE=.65;
+// lineCoordinates insets the path by .75 pt at each end. Leave room for
+// that padding but align the painted stroke, not the Canvas, to the icon.
+const CHART_PAD=.75-COMPACT_STROKE/2;
+export const COMPACT=Object.freeze({icon:QUOTE_INK,iconLeft:10.5-QUOTE_INK/2,iconTop:BLOCK_CENTER-QUOTE_INK/2,
+  graphHeight:QUOTE_INK+2*CHART_PAD,graphTop:BLOCK_CENTER-QUOTE_INK/2-CHART_PAD,nameX:22,name:54,nameTop:5,nameHeight:13,dateX:22,date:54,dateTop:18,dateHeight:13,graphX:78,graph:22,priceX:103,price:43,priceTop:4,priceHeight:14,percentTop:18,percentHeight:13});
 export const COMPACT_NAME_SIZE=9.5;
 function drawCompactLine(ctx,size,value,scale,font,color,y){
   ctx.font={name:font.name,size:font.size*scale};
@@ -110,10 +116,10 @@ export function curveRelativeStrips(points,height=GEOMETRY.graphHeight){
   }
   return strips;
 }
-export function curvePlan(api,row,width=GEOMETRY.graph){
-  const visible=api.displayChart(row.chart),points=api.lineCoordinates(visible,width,GEOMETRY.graphHeight);
+export function curvePlan(api,row,width=GEOMETRY.graph,height=GEOMETRY.graphHeight,fillInset=0){
+  const visible=api.displayChart(row.chart),points=api.lineCoordinates(visible,width,height);
   const segments=[];for(const point of points){if(!segments.length||point.breakBefore)segments.push([]);segments.at(-1).push(point);}
-  return {width,points,months:api.monthLayout(visible,width),strips:segments.flatMap(segment=>curveRelativeStrips(segment,GEOMETRY.graphHeight)),coverage:visible?.displayWindow?.basis==='observed-trading-time'?visible.displayWindow:null,status:visible?.window==='trading-24h'&&points.length<2?'unavailable-24h':visible?.displayStatus||'unavailable-24h'};
+  return {width,height,points,months:api.monthLayout(visible,width),strips:segments.flatMap(segment=>curveRelativeStrips(segment,height-fillInset)),coverage:visible?.displayWindow?.basis==='observed-trading-time'?visible.displayWindow:null,status:visible?.window==='trading-24h'&&points.length<2?'unavailable-24h':visible?.displayStatus||'unavailable-24h'};
 }
 export function monthBand(curve){
   if(!curve.points.length)return {left:0,width:0,labels:[]};
@@ -123,9 +129,9 @@ export function monthBand(curve){
 function rgba(hex,a){return `rgba(${parseInt(hex.slice(1,3),16)},${parseInt(hex.slice(3,5),16)},${parseInt(hex.slice(5,7),16)},${a})`;}
 // Path commands and explicit RGBA only: no Canvas text, gradients or 8-digit hex.
 export function drawCurve(ctx,size,plan,color,quiet=false){
-  const sx=size.width/plan.width,sy=size.height/GEOMETRY.graphHeight;
+  const height=plan.height??GEOMETRY.graphHeight,sx=size.width/plan.width,sy=size.height/height;
   const path=points=>{ctx.beginPath();points.forEach((p,i)=>i&&!p.breakBefore?ctx.lineTo(p.x*sx,p.y*sy):ctx.moveTo(p.x*sx,p.y*sy));};
-  for(const guide of plan.months.lines){ctx.beginPath();ctx.moveTo(guide.x*sx,.5*sy);ctx.lineTo(guide.x*sx,(GEOMETRY.graphHeight-.5)*sy);ctx.strokeStyle='rgba(255,255,255,0.20)';ctx.lineWidth=.45*sx;ctx.stroke();}
+  for(const guide of plan.months.lines){ctx.beginPath();ctx.moveTo(guide.x*sx,.5*sy);ctx.lineTo(guide.x*sx,(height-.5)*sy);ctx.strokeStyle='rgba(255,255,255,0.20)';ctx.lineWidth=.45*sx;ctx.stroke();}
   for(const {polygon,alpha} of plan.strips){path(polygon);ctx.closePath();ctx.fillStyle=rgba(color,quiet?alpha*.52:alpha);ctx.fill();}
-  if(plan.points.length){path(plan.points);ctx.strokeStyle=color;ctx.lineWidth=(quiet?.65:.7)*sx;ctx.stroke();}
+  if(plan.points.length){path(plan.points);ctx.strokeStyle=color;ctx.lineWidth=(quiet?COMPACT_STROKE:.7)*sx;if(quiet)ctx.lineJoin='round';ctx.stroke();}
 }

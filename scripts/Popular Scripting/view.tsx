@@ -86,14 +86,14 @@ export function PopularView({model,width,height}:{model:any;width:number;height:
     {images.background?<Image image={images.background} resizable renderingMode="original" frame={{width,height}}/>:null}
     {plan.large?label('title','Popular · '+model.status.label,0,-32,304,18,11,8,true):null}
     {visibleRows.map((row:any,i:number)=>{
-      const column=Math.floor(i/4),rowIndex=i%4,x=column*(G.column+G.columnGap),y=rowIndex*(G.row+G.gap),color=movementColor(row),curve=curvePlan(model.api,row,cells.graph),status=statusFor(row)
+      const column=Math.floor(i/4),rowIndex=i%4,x=column*(G.column+G.columnGap),y=rowIndex*(G.row+G.gap),color=movementColor(row),curve=curvePlan(model.api,row,cells.graph,cells.graphHeight,(cells.graphHeight-cells.icon)/2),status=statusFor(row)
       const band=monthBand(curve),remoteSvg=approvedIcons[row.asset?.code]?null:apiSVG(row),remoteIcon=approvedIcons[row.asset?.code]||remoteSvg?null:apiImage(row)
       const date=observationDate(row.time),unit=compactUnit(row).toLocaleUpperCase('pt-BR').replace('BRL/USD', 'R$/US$');
       const meta=small?`${unit==='PONTOS'?'PTS':unit} · ${date.split(' ')[0]}`:`${shortCode(row)} | ${date}`
       const tradingLabel=tradingRangeLabel(curve.coverage)
       const chartUnavailableLabel=curve.status==='unavailable-24h'?'24h indisponível':'7d indisponível'
       const chartAccessibility=tradingLabel?' Gráfico '+tradingLabel+' de intervalos cotados; lacunas preservadas':curve.status==='unavailable-24h'?' Gráfico de 24 horas indisponível':curve.status==='unavailable-7d'?' Gráfico de 7 dias indisponível':''
-      // Keep row spacing responsive, but render each 26pt badge/content block
+      // Keep row spacing responsive, but render each badge/content block
       // isotropically. scaleY stretches row spacing, never circles or text blocks.
       const rowPlan={...plan,x:0,y:G.blockCenter*(plan.scaleY-plan.scale),scaleY:plan.scale},hitHeight=rowIndex<3?G.row+G.gap:G.row,rowFrame={width:G.column*plan.scale,height:hitHeight*plan.scaleY},rowPosition={x:plan.x+(x+G.column/2)*plan.scale,y:plan.y+(y+hitHeight/2)*plan.scaleY}
       const cellLabel=(key:string,value:string,cx:number,cy:number,w:number,h:number,size:number,min:number,bold=false,cellColor='white',right=false,alignment?:string)=><Label labelKey={key} value={value} plan={rowPlan} x={cx} y={cy} width={w} height={h} size={size} min={min} bold={bold} color={cellColor} right={right} alignment={alignment} placeFn={placeInBlock}/>
@@ -110,8 +110,8 @@ export function PopularView({model,width,height}:{model:any;width:number;height:
         {small?<Canvas key="name-text" opaque={false} accessibilityLabel={displayName(row)} {...placeInBlock(rowPlan,C.nameX,0,C.name,G.row)} draw={(ctx,size)=>drawCompactIdentity(ctx,size,displayName(row),meta,plan.scale)}/>:<Text key="name-text" font={NAME_FONT*plan.scale} fontWeight="bold" foregroundStyle="white"
           lineLimit={1} minScaleFactor={NAME_MIN_SCALE} {...place(rowPlan,G.nameX,G.nameTop,G.name,G.nameHeight,'leading')}>{displayName(row)}</Text>}
         {small?null:cellLabel('asset-meta',meta,G.dateX,G.dateTop,G.date,G.dateHeight,META_FONT,3.4,false,'#96969C',false,'bottomLeading')}
-        <Canvas key="asset-chart" opaque={false} {...placeInBlock(rowPlan,cells.graphX,G.graphTop,cells.graph,G.graphHeight)} draw={(ctx,size)=>drawCurve(ctx,size,curve,color,small)}/>
-        {!curve.points.length?cellLabel('missing',chartUnavailableLabel,cells.graphX,G.graphTop,cells.graph,G.graphHeight,4.2,3.2,false,'#96969C'):null}
+        <Canvas key="asset-chart" opaque={false} {...placeInBlock(rowPlan,cells.graphX,cells.graphTop,cells.graph,cells.graphHeight)} draw={(ctx,size)=>drawCurve(ctx,size,curve,color,small)}/>
+        {!curve.points.length?cellLabel('missing',chartUnavailableLabel,cells.graphX,cells.graphTop,cells.graph,cells.graphHeight,4.2,3.2,false,'#96969C'):null}
         {band.width>0&&band.labels.length>0?<ZStack key="month-band" alignment="topLeading" {...placeInBlock(rowPlan,cells.graphX+band.left,G.monthTop,band.width,5)}>
           <ZStack alignment="topLeading" frame={{width:band.width*plan.scale,height:5*plan.scale}} clipped
             mask={<Rectangle fill="white" frame={{width:band.width*plan.scale,height:5*plan.scale}}/>}>

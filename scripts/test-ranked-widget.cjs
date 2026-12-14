@@ -23,8 +23,8 @@ const code=buildSync({entryPoints:[path.join(__dirname,'Popular Scripting','widg
 const element=(type,props,...children)=>typeof type==='function'?type({...props,children:children.flat(Infinity).filter(Boolean)}):
   {type,props:props||{},children:children.flat(Infinity).filter(Boolean)};
 const nodes=n=>n&&typeof n==='object'?[n,...(n.children||[]).flatMap(nodes)]:[];
-async function render({family,rates,cache=new Map(),at=now}){
-  const [width,height]={systemSmall:[158,158],systemMedium:[338,170],systemLarge:[338,360]}[family];
+async function render({family,rates,cache=new Map(),at=now,side=158}){
+  const [width,height]={systemSmall:[side,side],systemMedium:[338,170],systemLarge:[338,360]}[family];
   const responses=rates.map((rate,i)=>rate===null?null:fixture(i,rate));
   let show,networkCalls=0;
   const presented=new Promise(resolve=>{show=resolve});
@@ -64,7 +64,36 @@ async function render({family,rates,cache=new Map(),at=now}){
       assert.equal(percentNode.props.foregroundStyle,color);
       assert(buttons[i].props.accessibilityLabel.includes(r.time));
       assert(buttons[i].props.accessibilityLabel.includes(r.percent));
-      assert.equal(nodes(buttons[i]).filter(n=>n.props?.key==='asset-chart').length,1);
+      const parts=nodes(buttons[i]),charts=parts.filter(n=>n.props?.key==='asset-chart');
+      assert.equal(charts.length,1);
+      const chart=charts[0].props,icon=parts.find(n=>n.props?.key==='asset-icon').props;
+      const small=family==='systemSmall',scale=small?Math.min(1,(side-16)/146):1;
+      const pad=small?.425*scale:0;
+      assert(Math.abs(icon.frame.height-(small?21.5:26)*scale)<1e-6);
+      assert.equal(icon.frame.width,icon.frame.height);
+      assert(Math.abs(chart.frame.height-icon.frame.height-2*pad)<1e-6);
+      if(small){
+        assert.equal(icon.position.x,10.5*scale);
+        assert.equal(chart.position.x,89*scale);
+        assert(icon.position.x+icon.frame.width/2<22*scale);
+      }
+      assert.equal(chart.position.y,icon.position.y);
+      assert(Math.abs(chart.frame.width-(small?22:32)*scale)<1e-6);
+      const line=[],fills=[];
+      let path;
+      chart.draw({beginPath(){path=[]},moveTo(x,y){path.push([x,y])},lineTo(x,y){path.push([x,y])},
+        closePath(){},fill(){fills.push(...path)},stroke(){line.push(...path)}},chart.frame);
+      if(r.chartCoverage?.complete){
+        const close=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' vs '+b);
+        close(line[0][0],.75*scale);
+        close(line.at(-1)[0],chart.frame.width-.75*scale);
+        if(r.movement){
+          close(Math.min(...line.map(p=>p[1])),.75*scale);
+          close(Math.max(...line.map(p=>p[1])),chart.frame.height-.75*scale);
+        }
+        close(Math.max(...fills.map(p=>p[1])),chart.frame.height-pad);
+        assert(fills.every(([x,y])=>x>=0&&x<=chart.frame.width&&y>=0&&y<=chart.frame.height+1e-6));
+      }
     }
     assert(networkCalls>=4,'exercised transport for the four tracked assets');
     return rows;
@@ -81,6 +110,7 @@ async function test(){
     assert(Math.abs(rows[3].movement)>rows[0].movement,'signed ranking is not absolute ranking');
     assert(rows.every(r=>r.chartCoverage.complete));
     if(family==='systemSmall'){
+      for(const side of [155,164,171])await render({family,rates,side});
       const offline=await render({family,rates:[null,null,null,null],cache,at:now+40*60000});
       assert.deepEqual(values(offline),values(rows),'warm network failure keeps coherent tuples and ordering');
     }
