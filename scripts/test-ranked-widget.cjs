@@ -75,7 +75,10 @@ async function render({family,rates,cache=new Map(),at=now,side=158}){
       if(small){
         assert.equal(icon.position.x,10.5*scale);
         assert.equal(chart.position.x,89*scale);
-        assert(icon.position.x+icon.frame.width/2<22*scale);
+        const text=parts.find(n=>n.props?.key==='name-text').props;
+        const gap=text.position.x-text.frame.width/2-icon.position.x-icon.frame.width/2;
+        assert(Math.abs(gap-4*scale)<1e-6);
+        assert(Math.abs(chart.position.x-chart.frame.width/2-text.position.x-text.frame.width/2-scale)<1e-6);
       }
       assert.equal(chart.position.y,icon.position.y);
       assert(Math.abs(chart.frame.width-(small?22:32)*scale)<1e-6);

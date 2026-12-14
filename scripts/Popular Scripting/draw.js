@@ -21,8 +21,9 @@ const QUOTE_INK=21.5,COMPACT_STROKE=.65;
 // lineCoordinates insets the path by .75 pt at each end. Leave room for
 // that padding but align the painted stroke, not the Canvas, to the icon.
 const CHART_PAD=.75-COMPACT_STROKE/2;
+const IDENTITY_X=10.5+QUOTE_INK/2+4,IDENTITY_WIDTH=78-1-IDENTITY_X;
 export const COMPACT=Object.freeze({icon:QUOTE_INK,iconLeft:10.5-QUOTE_INK/2,iconTop:BLOCK_CENTER-QUOTE_INK/2,
-  graphHeight:QUOTE_INK+2*CHART_PAD,graphTop:BLOCK_CENTER-QUOTE_INK/2-CHART_PAD,nameX:22,name:54,nameTop:5,nameHeight:13,dateX:22,date:54,dateTop:18,dateHeight:13,graphX:78,graph:22,priceX:103,price:43,priceTop:4,priceHeight:14,percentTop:18,percentHeight:13});
+  graphHeight:QUOTE_INK+2*CHART_PAD,graphTop:BLOCK_CENTER-QUOTE_INK/2-CHART_PAD,nameX:IDENTITY_X,name:IDENTITY_WIDTH,nameTop:5,nameHeight:13,dateX:IDENTITY_X,date:IDENTITY_WIDTH,dateTop:18,dateHeight:13,graphX:78,graph:22,priceX:103,price:43,priceTop:4,priceHeight:14,percentTop:18,percentHeight:13});
 export const COMPACT_NAME_SIZE=9.5;
 function drawCompactLine(ctx,size,value,scale,font,color,y){
   ctx.font={name:font.name,size:font.size*scale};

@@ -570,3 +570,7 @@ Versões anteriores: README e tags `v0.1.1` a `v0.1.3`.
 ### 0.2.72
 
 - No compacto, o ícone e a curva acompanham a altura visual de preço e variação, incluindo o espaço entre as linhas. A referência comum de 21,5 pt antes da escala foi estimada com Segoe UI e Arial, sem medição física no iPhone. O Canvas de 22,35 pt acomoda o traço de 0,65 pt e o recuo de 0,75 pt em cada extremo. Séries constantes continuam planas. O eixo horizontal e os demais formatos permanecem iguais.
+
+### 0.2.73
+
+- No compacto de 164 pt, a folga entre o ícone e a coluna de nome e unidade passa de 0,75 para 4 pt. As duas linhas começam em x=25,25 pt na linha do ativo e usam 51,75 pt até 1 pt antes do gráfico. A referência é a geometria de COMPACT em draw.js, validada localmente com a entrada do widget em 155, 164 e 171 pt. A tinta pode variar com a fonte do iPhone.
