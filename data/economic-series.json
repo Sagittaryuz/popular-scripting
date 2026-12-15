@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "verifiedAt": "2026-12-12T04:10:41.276602Z",
+  "verifiedAt": "2026-12-15T08:38:02.610653Z",
   "series": {
     "CUB_GO": {
       "instrument": "CUB-GO-R1-N-CUB2006",
@@ -282,11 +282,6 @@
       "valueKind": "monthly-change-percent",
       "annualObservations": [
         {
-          "period": "2025-10",
-          "value": 4.68,
-          "sourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/13?formato=json"
-        },
-        {
           "period": "2025-11",
           "value": 4.46,
           "sourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/13?formato=json"
@@ -345,20 +340,14 @@
           "period": "2026-10",
           "value": 4.63,
           "sourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/13?formato=json"
+        },
+        {
+          "period": "2026-11",
+          "value": 4.82,
+          "sourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/13?formato=json"
         }
       ],
       "observations": [
-        {
-          "period": "2025-10",
-          "value": 0.09,
-          "sourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/13?formato=json",
-          "annualChange": 4.68,
-          "annualChangeSourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/13?formato=json",
-          "yearToDate": 3.73,
-          "indexValue": 7365.68,
-          "indexSourceURL": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/last%2013",
-          "referenceURL": "https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/inflacao/defeso-eleitoral-2026/informativo-ipca-set2026.html/view"
-        },
         {
           "period": "2025-11",
           "value": 0.18,
@@ -490,9 +479,20 @@
           "indexValue": 7706.59,
           "indexSourceURL": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/last%2013",
           "referenceURL": "https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/inflacao/defeso-eleitoral-2026/informativo-ipca-set2026.html/view"
+        },
+        {
+          "period": "2026-11",
+          "value": 0.36,
+          "sourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/13?formato=json",
+          "annualChange": 4.82,
+          "annualChangeSourceURL": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/13?formato=json",
+          "yearToDate": 4.47,
+          "indexValue": 7734.33,
+          "indexSourceURL": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/last%2013",
+          "referenceURL": "https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/inflacao/defeso-eleitoral-2026/informativo-ipca-set2026.html/view"
         }
       ],
-      "verifiedAt": "2026-11-13T00:19:20.203750Z"
+      "verifiedAt": "2026-12-15T08:38:02.610653Z"
     },
     "BRENT": {
       "instrument": "DCOILBRENTEU",
@@ -504,11 +504,6 @@
       "valueKind": "level",
       "modality": "spot-Europe",
       "observations": [
-        {
-          "period": "2026-08-06",
-          "value": 89.65,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
         {
           "period": "2026-08-07",
           "value": 87.62,
@@ -953,10 +948,15 @@
           "period": "2026-12-10",
           "value": 90.83,
           "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-11",
+          "value": 84.37,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         }
       ],
-      "verifiedAt": "2026-12-12T04:10:41.276602Z",
-      "publishedAt": "2026-12-11"
+      "verifiedAt": "2026-12-15T08:38:02.610653Z",
+      "publishedAt": "2026-12-14"
     }
   }
 }
