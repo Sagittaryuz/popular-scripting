@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "verifiedAt": "2026-12-17T17:12:45.572747Z",
+  "verifiedAt": "2026-12-18T16:45:26.032478Z",
   "series": {
     "CUB_GO": {
       "instrument": "CUB-GO-R1-N-CUB2006",
@@ -505,11 +505,6 @@
       "modality": "spot-Europe",
       "observations": [
         {
-          "period": "2026-08-12",
-          "value": 92.52,
-          "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
-        },
-        {
           "period": "2026-08-13",
           "value": 92.03,
           "sourceURL": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
@@ -953,10 +948,15 @@
           "period": "2026-12-16",
           "value": 85.39,
           "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
+        },
+        {
+          "period": "2026-12-17",
+          "value": 92.59,
+          "sourceURL": "https://www.eia.gov/petroleum/prices/data/12_series/D/PET_PRI_SPT_S1_D.json"
         }
       ],
-      "verifiedAt": "2026-12-17T17:12:45.572747Z",
-      "publishedAt": "2026-12-17"
+      "verifiedAt": "2026-12-18T16:45:26.032478Z",
+      "publishedAt": "2026-12-18"
     }
   }
 }
